@@ -11,9 +11,9 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    /* 전체 배경: 크리스마스 트리 딥그린에서 따뜻한 레드로 이어지는 그라데이션 */
+    /* 전체 배경: 하얀 눈송이가 잘 보이도록 깊은 크리스마스 밤하늘과 트리 그린/레드 그라데이션 적용 */
     .stApp {
-        background: linear-gradient(135deg, #16422b 0%, #245c3c 50%, #8b1e24 100%);
+        background: linear-gradient(135deg, #0f2e1d 0%, #1c4730 50%, #6e1419 100%);
     }
     
     /* 메인 컨테이너: 눈이 쌓인 포근한 크림 화이트 카드 + 골드 테두리 */
@@ -23,7 +23,7 @@ st.markdown(
         padding: 2.5rem 2rem;
         margin-top: 2rem;
         margin-bottom: 2rem;
-        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
         border: 3px solid #d4af37;
     }
 
@@ -54,10 +54,8 @@ def safe_rerun():
     else:
         st.experimental_rerun()
 
-# 앱 첫 실행 시 눈 내리는 효과
-if "snow_shown" not in st.session_state:
-    st.snow()
-    st.session_state.snow_shown = True
+# ❄️ 화면이 열리거나 버튼을 누를 때마다 항상 눈이 내리도록 설정
+st.snow()
 
 # 2. 앱 메인 제목과 날짜 안내
 st.title("🎄 두근두근 크리스마스 급식실 🎅")
