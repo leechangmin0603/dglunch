@@ -2,39 +2,45 @@ import streamlit as st
 
 # 1. 페이지 기본 설정
 st.set_page_config(
-    page_title="두근두근 겨울 급식실",
-    page_icon="⛄",
+    page_title="두근두근 크리스마스 급식실",
+    page_icon="🎄",
     layout="centered",
 )
 
-# ❄️ 겨울 테마 배경 & 카드 스타일 CSS
+# 🎄 크리스마스 테마 배경 & 카드 스타일 CSS
 st.markdown(
     """
     <style>
+    /* 전체 배경: 크리스마스 트리 딥그린에서 따뜻한 레드로 이어지는 그라데이션 */
     .stApp {
-        background: linear-gradient(180deg, #dceefb 0%, #f0f7ff 45%, #ffffff 100%);
+        background: linear-gradient(135deg, #16422b 0%, #245c3c 50%, #8b1e24 100%);
     }
+    
+    /* 메인 컨테이너: 눈이 쌓인 포근한 크림 화이트 카드 + 골드 테두리 */
     .block-container {
-        background-color: rgba(255, 255, 255, 0.82);
-        border-radius: 20px;
+        background-color: rgba(255, 252, 248, 0.94);
+        border-radius: 22px;
         padding: 2.5rem 2rem;
         margin-top: 2rem;
         margin-bottom: 2rem;
-        box-shadow: 0 8px 32px rgba(135, 175, 215, 0.25);
-        border: 1px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+        border: 3px solid #d4af37;
     }
+
+    /* 메뉴 담기 버튼: 크리스마스 레드 배경 + 골드 테두리 */
     div.stButton > button {
-        background-color: #eef6ff;
-        color: #1e4e79;
-        border: 1px solid #b6d8f8;
+        background-color: #c82333;
+        color: #ffffff;
+        border: 2px solid #f1c40f;
         border-radius: 12px;
-        font-weight: 600;
+        font-weight: 700;
         width: 100%;
+        transition: all 0.2s ease;
     }
     div.stButton > button:hover {
-        background-color: #d0e7ff;
-        border-color: #7ab8f5;
-        color: #0f3457;
+        background-color: #1e6b3b;
+        border-color: #f1c40f;
+        color: #ffffff;
     }
     </style>
     """,
@@ -54,9 +60,9 @@ if "snow_shown" not in st.session_state:
     st.session_state.snow_shown = True
 
 # 2. 앱 메인 제목과 날짜 안내
-st.title("⛄ 두근두근 겨울 급식실 ❄️")
-st.subheader("📅 12월 3일 (목) 따뜻한 점심 메뉴")
-st.write("메뉴 옆의 버튼을 누르면 해당 음식 그림이 하나씩 추가됩니다!")
+st.title("🎄 두근두근 크리스마스 급식실 🎅")
+st.subheader("🎁 12월 3일 (목) 산타의 특별 점심 메뉴")
+st.write("메뉴 옆의 선물 버튼을 누르면 해당 음식 그림이 하나씩 추가됩니다!")
 st.markdown("---")
 
 # 3. 점심 메뉴 정의
@@ -96,7 +102,7 @@ for item in menu_items:
     st.markdown("---")
 
 # 6. 하단 정보 표시 구역
-st.markdown("## 📊 담긴 음식 현황")
+st.markdown("## 🦌 담긴 음식 현황")
 total_foods = sum(st.session_state.food_counts.values())
 
 if total_foods > 0:
@@ -109,17 +115,17 @@ if total_foods > 0:
     info_col1, info_col2 = st.columns([1, 1])
 
     with info_col1:
-        st.metric(label="🏆 가장 많이 담긴 개수", value=f"{max_count}개")
+        st.metric(label="🏆 산타의 선택 (최다 담기)", value=f"{max_count}개")
 
     with info_col2:
         top_names = ", ".join([item["name"] for item in top_items])
         st.write(f"해당 메뉴: **{top_names}**")
 
-    st.info("❄️ 가장 많이 담긴 음식 그림:")
+    st.info("🎄 가장 많이 담긴 음식 그림:")
     best_food_icons = "".join([item["icon"] * max_count for item in top_items])
     st.markdown(f"<h1 style='text-align: center;'>{best_food_icons}</h1>", unsafe_allow_html=True)
 else:
-    st.info("🍽️ 아직 식판이 비어있어요. 따뜻한 메뉴를 담아주세요!")
+    st.info("🍽️ 아직 식판이 비어있어요. 크리스마스 메뉴를 담아주세요!")
 
 st.markdown("---")
 
