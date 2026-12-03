@@ -60,10 +60,44 @@ for item in menu_items:
 
     st.divider()  # 메뉴별 구분선
 
-# 6. 하단 안내 문구 및 초기화 버튼
+# 6. 하단 정보 표시 구역 (총 개수, 1위 정보)
+st.markdown("## 📊 담긴 음식 현황")
 total_foods = sum(st.session_state.food_counts.values())
-st.info(f"🍽️ 현재 식판에 담긴 총 음식 수: **{total_foods}개**")
 
-if st.button("🔄 모든 음식 비우기"):
+# 음식이 1개라도 담겼을 때 가장 많이 담긴 음식 정보 계산 및 표시
+if total_foods > 0:
+    # 1. 가장 많이 담긴 개수(최댓값) 구하기
+    max_count = max(st.session_state.food_counts.values())
+    
+    # 2. 최댓값과 같은 개수를 가진 메뉴 이름과 아이콘 모두 찾기 (공동 1위 대비)
+    top_items = [
+        item for item in menu_items
+        if st.session_state.food_counts[item["name"]] == max_count
+    ]
+
+    # 화면에 표시하기 위한 두 개의 칸 나누기
+    info_col1, info_col2 = st.columns([1, 1])
+    
+    with info_col1:
+        st.metric(label="🏆 가장 많이 담긴 개수", value=f"{max_count}개")
+
+    with info_col2:
+        # 1위 메뉴들의 이름과 아이콘을 합쳐서 문자열로 생성
+        top_names = ", ".join([item["name"] for item in top_items])
+        st.write(f"해당 메뉴: **{top_names}**")
+        
+    # 3. 가장 많이 담긴 음식의 그림(이모지)을 아래에 크게 그려줌
+    st.info("가장 많이 담긴 음식 그림:")
+    # 1위 메뉴들의 아이콘을 모두 연결(반복)해서 한 줄에 표시
+    best_food_icons = "".join([item["icon"] * max_count for item in top_items])
+    st.markdown(f"<h1 style='text-align: center;'>{best_food_icons}</h1>", unsafe_allow_html=True)
+
+else:
+    st.info("🍽️ 아직 식판이 비어있어요. 메뉴를 담아주세요!")
+
+st.divider()
+
+# 7. 초기화 버튼
+if st.button("🔄 모든 음식 비우기", use_container_width=True):
     st.session_state.food_counts = {item["name"]: 0 for item in menu_items}
     st.rerun()
